@@ -1,0 +1,4 @@
+psutil
+cryptography
+sv-ttk
+pyinstaller

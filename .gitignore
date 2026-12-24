@@ -1,0 +1,22 @@
+# Secrets and private data. Never commit these.
+settings.bat
+.env
+*.env
+*.db
+*.sqlite
+BrowserProfilesKeys/
+
+# Build output and local setup
+venv/
+.venv/
+__pycache__/
+build/
+dist/
+installer_output/
+*.exe
+*.spec
+.pytest_cache/
+
+# Anything with real orders, codes or customers
+orders*.csv
+*.log

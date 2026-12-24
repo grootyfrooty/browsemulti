@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="58" fill="#1F4FE0"/>
+  <!-- three browser windows, one per profile -->
+  <rect x="34" y="40" width="132" height="104" rx="20" fill="#FF6B57"/>
+  <rect x="62" y="68" width="132" height="104" rx="20" fill="#F2B01E"/>
+  <rect x="90" y="96" width="132" height="120" rx="22" fill="#FFFFFF"/>
+  <!-- title bar of the front window -->
+  <path d="M90 118a22 22 0 0 1 22-22h88a22 22 0 0 1 22 22v10H90z" fill="#DCE5FF"/>
+  <circle cx="113" cy="112" r="6" fill="#1F4FE0"/>
+  <circle cx="132" cy="112" r="6" fill="#1F4FE0" opacity=".45"/>
+  <!-- profile avatar + lines -->
+  <circle cx="125" cy="165" r="17" fill="#1FB58A"/>
+  <rect x="152" y="152" width="52" height="10" rx="5" fill="#1F4FE0"/>
+  <rect x="152" y="171" width="36" height="10" rx="5" fill="#1F4FE0" opacity=".35"/>
+</svg>

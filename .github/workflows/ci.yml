@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r server/requirements-dev.txt
+      - name: Server tests
+        run: cd server && python -m pytest -q
+      - name: App compiles
+        run: python -m compileall -q app

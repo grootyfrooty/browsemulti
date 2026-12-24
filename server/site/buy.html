@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a license - BrowseMulti</title><meta name="description" content="Run many browser profiles on one PC, each with its own proxy and cookies. Simple and affordable.">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="/"><img class="logo" src="/logo.svg" alt="" width="34" height="34">BrowseMulti</a><ul>
+<li class="hide"><a class="t" href="/#features">Features</a></li><li class="hide"><a class="t" href="/pricing.html">Pricing</a></li><li class="hide"><a class="t" href="/#faq">FAQ</a></li>
+<li><a class="btn sm" href="/download.html">Download</a></li></ul></div></header>
+<main class="wrap"><div class="page"><h1>Get a license</h1><p class="lead">Choose a plan and enter your email. You pay with crypto, and your license code is emailed to you.</p>
+<form class="panel" id="f"><label for="plan">Plan</label><select id="plan"><option value="starter">Starter: $4 per month, 20 profiles</option><option value="pro">Pro: $9 per month, 100 profiles</option><option value="unlimited">Lifetime: $49 once, unlimited profiles</option></select>
+<label for="email">Your email</label><input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
+<p class="fine" style="margin:8px 0 22px">Your license code is sent here. You enter it in the app under License.</p><button class="btn blue" type="submit" style="width:100%">Continue to crypto payment</button><div id="msg" role="alert"></div></form></div></main>
+<script>
+const q=new URLSearchParams(location.search).get("plan");if(q)document.getElementById("plan").value=q;
+document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("msg");m.className="";
+try{const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan:document.getElementById("plan").value,email:document.getElementById("email").value})});
+const d=await r.json();if(!r.ok)throw new Error(d.detail||"Something went wrong.");location.href=d.payment_url}catch(err){m.textContent=err.message;m.className="err"}});
+</script>
+<footer><div class="wrap"><div><a class="brand" href="/"><img class="logo" src="/logo.svg" alt="" width="34" height="34">BrowseMulti</a><div style="margin-top:8px">&copy; 2026 BrowseMulti</div></div><nav><a href="/pricing.html">Pricing</a><a href="/download.html">Download</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></div></footer>
+</body></html>
